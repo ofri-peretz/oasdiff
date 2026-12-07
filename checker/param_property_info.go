@@ -19,8 +19,8 @@ type paramPropertyInfo struct {
 // the property's own schema diff, and adds what the walk knows about the
 // place it was found at.
 func (p paramPropertyInfo) newChange(id string, args []any, comment string) ApiChange {
-	return p.paramInfo.newChange(id, args, comment).WithSchema(p.paramDiff.SchemaDiff, p.propertyDiff, p.FullName()).
-		WithAllOfDisclaimers(p.UnderAllOf, p.propertyDiff).
+	return p.paramInfo.newChange(id, args, comment).withSchema(p.paramDiff.SchemaDiff, p.propertyDiff, p.FullName()).
+		withAllOfDisclaimers(p.UnderAllOf, p.propertyDiff).
 		withPropertyGuards(p.propertyDiff).
 		withNegated(p.Negated)
 }
@@ -36,7 +36,7 @@ type paramAddedOrRemovedPropertyInfo struct {
 }
 
 func (p paramAddedOrRemovedPropertyInfo) newChange(id string, args []any, comment string) ApiChange {
-	return p.paramInfo.newChange(id, args, comment).WithSchema(p.paramDiff.SchemaDiff, p.Parent, p.FullName()).
-		WithAllOfDisclaimers(p.UnderAllOf, nil).
+	return p.paramInfo.newChange(id, args, comment).withSchema(p.paramDiff.SchemaDiff, p.Parent, p.FullName()).
+		withAllOfDisclaimers(p.UnderAllOf, nil).
 		withNegated(p.Negated)
 }
